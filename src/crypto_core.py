@@ -1,3 +1,4 @@
+import os
 from typing import Tuple
 from Crypto.Cipher import AES
 from Crypto.Protocol.KDF import PBKDF2
@@ -259,7 +260,6 @@ def get_file_info(encrypted_blob: bytes) -> dict:
         info['encrypted_size'] = len(encrypted_blob) - header_size - CryptoConfig.HMAC_SIZE
     
     return info
-import os
 
 def encrypt_file(input_path: str, output_path: str, password: str,
                  progress_callback=None) -> dict:
@@ -267,6 +267,8 @@ def encrypt_file(input_path: str, output_path: str, password: str,
     
     if not os.path.exists(input_path):
         raise FileNotFoundError(f"Không tìm thấy file: {input_path}")
+    if os.path.abspath(input_path) == os.path.abspath(output_path):
+        raise ValueError("File đích không được trùng với file nguồn.")
     
     # Đọc file vào bộ nhớ
     with open(input_path, "rb") as f:
@@ -306,6 +308,8 @@ def decrypt_file(input_path: str, output_path: str, password: str,
     
     if not os.path.exists(input_path):
         raise FileNotFoundError(f"Không tìm thấy file: {input_path}")
+    if os.path.abspath(input_path) == os.path.abspath(output_path):
+        raise ValueError("File đích không được trùng với file nguồn.")
     
     with open(input_path, "rb") as f:
         encrypted_blob = f.read()

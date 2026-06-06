@@ -4,6 +4,10 @@ from src.gui import run_gui
 
 def main():
     """Hàm chính khởi chạy ứng dụng"""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+
     print("=" * 60)
     print("ỨNG DỤNG MÃ HÓA FILE")
     print("AES-256-CBC + HMAC-SHA256")

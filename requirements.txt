@@ -2,6 +2,8 @@
 # Python version: 3.8+
 
 pycryptodome==3.19.0
+customtkinter==5.2.2
+Pillow==10.2.0
 
 
 
